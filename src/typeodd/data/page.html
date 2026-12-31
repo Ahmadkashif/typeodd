@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>typeodd: columns with an odd type</title>
+<style>
+:root{--ink:#1d2b28;--soft:#5d6f6a;--rule:#cfe0d8;--paper:#f5faf6;--card:#fff;--red:#b3261e;--redbg:#fdecea;--green:#1f7a5c}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Georgia,"Times New Roman",serif}
+main{max-width:920px;margin:0 auto;padding:34px 20px 60px}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.12;margin:0 0 10px;letter-spacing:-.01em}h2{font-size:24px;margin:52px 0 6px}
+p{margin:6px 0 14px;max-width:66ch}.soft{color:var(--soft)}code,.sql,input{font-family:ui-monospace,Menlo,Consolas,monospace}
+.tag{font:600 13px/1 ui-monospace,Menlo,monospace;color:var(--green);margin:0 0 14px}
+.sheet{background:var(--card);border:1px solid var(--rule);border-top:6px solid var(--green);margin:18px 0}
+.sql{font-size:14px;line-height:1.5}.ln{display:grid;grid-template-columns:38px 1fr;border-bottom:1px solid #edf4f0;min-height:26px;align-items:center}
+.ln>b{font-weight:400;color:#7d8f89;text-align:right;padding-right:10px;border-right:2px solid #f0c9c6;align-self:stretch;padding-top:2px}
+.ln>span{padding:2px 12px;white-space:pre-wrap;overflow-wrap:anywhere}.ln.hit{background:var(--redbg)}.ln.hit>span{color:var(--red);font-weight:600}
+.note{border-bottom:1px solid #edf4f0;padding:10px 14px 12px 50px;font:15px/1.5 Georgia,serif}
+.note strong{color:var(--red)}
+.bar{display:flex;height:16px;margin:8px 0 5px;background:#eef3f0;gap:2px}.bar i{display:block;min-width:3px}
+.key{display:flex;flex-wrap:wrap;gap:3px 16px;font:13px/1.4 ui-monospace,Menlo,monospace;color:var(--soft)}.key span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;background:var(--c)}
+.key .here{color:var(--red);font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.box{background:var(--card);border:1px solid var(--rule);padding:16px 18px}
+.big{font:600 25px/1.2 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+input[type=text]{font-size:18px;padding:10px 12px;width:100%;max-width:340px;border:2px solid var(--green);background:#fff;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--green)}
+.row{display:grid;grid-template-columns:230px 1fr 62px;gap:12px;align-items:center;margin:7px 0;font-size:15px}.row div{background:#e7f0eb;height:18px}.row div i{display:block;height:100%;background:#9db8ad}.row.us div i{background:var(--green)}.row.us{font-weight:700}.row b{font:14px ui-monospace,Menlo,monospace;text-align:right}
+button{font:14px ui-monospace,Menlo,monospace;border:1px solid var(--rule);background:#fff;color:var(--ink);padding:7px 10px;margin:4px 6px 4px 0;cursor:pointer}
+@media(max-width:640px){.two{grid-template-columns:1fr}.row{grid-template-columns:1fr 62px}.row div{grid-column:1;grid-row:2}.row b{grid-row:2;grid-column:2}.note{padding-left:14px}}
+</style>
+<main>
+<p class="tag">typeodd</p>
+<h1>Money that loses pennies, dates that aren't dates</h1>
+<p>Every column in a database has a type. typeodd reads your table definitions and points at types that clash with the column's name, next to what other projects chose. In <b id="share"></b> real open-source projects it lists at least one.</p>
+<h2 id="shop"></h2>
+<p class="soft">The shop is made up. The bars count real projects. It also shows a miss: line 24 keeps a date as text, and typeodd isn't sure enough to say so.</p>
+<div class="sheet sql" id="sql"></div>
+<h2>Where the pennies go</h2>
+<p>Add 10 cents to a total again and again. <code>DECIMAL</code> stays exact. <code>REAL</code> drifts, slowly at first.</p>
+<input type="range" id="n" min="0" max="60" value="50" aria-label="How many times to add 10 cents">
+<p class="soft">Added <b id="times"></b> times</p>
+<div class="two"><div class="box"><span class="soft">DECIMAL</span><div class="big" id="ex"></div></div><div class="box"><span class="soft">REAL (32-bit)</span><div class="big" id="fl" style="color:var(--red)"></div></div></div>
+<h2>What do others choose?</h2>
+<p>Type a common column name.</p>
+<input type="text" id="q" value="price" list="names" aria-label="Column name"><datalist id="names"></datalist>
+<div id="try" style="margin-top:6px"></div><div id="ans" class="box" style="margin-top:10px"></div>
+<h2>How well does it guess?</h2>
+<p id="how"></p><div id="acc"></div>
+<p id="fair" class="soft"></p>
+<p class="soft">Counts and scores come from SchemaPile (Döhmen, Radu, Hulsebos and Schelter), CC BY 4.0. An odd type is a question, not a verdict.</p>
+</main>
+<script>
+const D=/*DATA*/null,F=D.families,C=["#2a6f97","#1f7a5c","#7fb069","#b3261e","#c79a2b","#7a5195","#7d8f89"],$=i=>document.getElementById(i);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+function bars(counts,here){const w=el("div"),b=el("div","bar"),k=el("div","key"),s=counts.reduce((a,v)=>a+v,0);
+ counts.map((v,i)=>[v,i]).filter(x=>x[0]).sort((a,c)=>c[0]-a[0]).forEach(([v,i])=>{const p=el("i");p.style.flex=v/s;p.style.background=C[i];b.append(p);const l=el("span",F[i]==here?"here":"",F[i]+" "+v.toLocaleString("en")+(F[i]==here?" (this column)":""));l.style.setProperty("--c",C[i]);k.append(l)});w.append(b,k);return w}
+$("share").textContent=D.results.found.projects_with_any+" of "+D.results.found.projects.toLocaleString("en");
+$("shop").textContent="A made-up shop: "+D.flags.length+" choices to rethink";
+D.sql.forEach((l,i)=>{const f=D.flags.find(x=>x.line==i+1),r=el("div","ln"+(f?" hit":""));r.append(el("b",0,i+1),el("span",0,l||" "));$("sql").append(r);
+ if(f){const n=el("div","note"),p=el("div");p.append(el("strong",0,"Better as "+f.usual+". "),f.why);n.append(p,el("div","soft","Projects with "+f.label+":"),bars(f.counts,f.declared));$("sql").append(n)}});
+function drift(){const n=Math.round(10**(+$("n").value/10));let x=0;for(let i=0;i<n;i++)x=Math.fround(x+Math.fround(.1));$("times").textContent=n.toLocaleString("en");$("ex").textContent=(n/10).toLocaleString("en",{minimumFractionDigits:2});$("fl").textContent=x.toLocaleString("en",{minimumFractionDigits:2,maximumFractionDigits:n<1e4?6:2})}
+$("n").oninput=drift;drift();
+Object.keys(D.names).forEach(n=>{const o=el("option");o.value=n;$("names").append(o)});
+function ask(){const k=$("q").value.trim().replace(/([a-z0-9])([A-Z])/g,"$1_$2").toLowerCase().replace(/[^a-z]+/g,"_").replace(/^_|_$/g,""),c=D.names[k];$("ans").replaceChildren(c?el("div",0,"Projects with '"+k+"':"):el("div","soft","Not in this short list of common names. The command line tool knows many more: typeodd ask "+(k||"name")),...(c?[bars(c)]:[]))}
+$("q").oninput=ask;["price","phone","created_at","is_active","latitude","birthday"].forEach(n=>{const b=el("button",0,n);b.onclick=()=>{$("q").value=n;ask()};$("try").append(b)});ask();
+const g=D.results.guess["new tables"],pc=v=>(100*v).toFixed(1)+"%";
+$("how").textContent="Hide each type and guess it from the name alone: share right on "+g.columns.toLocaleString("en")+" columns from "+g.projects.toLocaleString("en")+" projects that were set aside. Tables also seen while learning are left out.";
+Object.entries(g.right).forEach(([k,v])=>{const r=el("div","row"+(k=="typeodd"?" us":"")),b=el("div"),i=el("i");i.style.width=pc(v);b.append(i);r.append(el("span",0,k[0]==="t"?k:k[0].toUpperCase()+k.slice(1)),b,el("b",0,pc(v)));$("acc").append(r)});
+const R=D.results.review,a=R.typeodd,b2=R["same name, else last word"];
+$("fair").textContent="A rare type is mostly not a mistake. In a blind reading of 50 flags picked by rarity alone, only "+a[1]+" looked worth fixing, and "+b2[1]+" of 50 for simple counting. That is why typeodd lists only the kinds of clash that can lose or break something, unless you ask for all.";
+</script></html>

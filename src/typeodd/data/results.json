@@ -1,0 +1,193 @@
+{
+ "cut": 0.84,
+ "learning": {
+  "projects": 11589,
+  "columns": 417892
+ },
+ "guess": {
+  "new tables": {
+   "projects": 2793,
+   "tables": 24276,
+   "columns": 87233,
+   "right": {
+    "always text": 0.5159,
+    "same name": 0.6895,
+    "same name, else last word": 0.7366,
+    "typeodd": 0.7641
+   },
+   "lead": 0.0275,
+   "lead_95": [
+    0.0224,
+    0.0331
+   ],
+   "unseen_names": {
+    "columns": 31599,
+    "right": {
+     "always text": 0.4674,
+     "same name": 0.4674,
+     "same name, else last word": 0.5974,
+     "typeodd": 0.6756
+    }
+   }
+  },
+  "all tables": {
+   "projects": 3006,
+   "tables": 34642,
+   "columns": 113964,
+   "right": {
+    "always text": 0.5221,
+    "same name": 0.7361,
+    "same name, else last word": 0.7722,
+    "typeodd": 0.7799
+   },
+   "lead": 0.0077,
+   "lead_95": [
+    -0.0011,
+    0.0149
+   ],
+   "unseen_names": {
+    "columns": 31624,
+    "right": {
+     "always text": 0.4671,
+     "same name": 0.4671,
+     "same name, else last word": 0.5971,
+     "typeodd": 0.6752
+    }
+   }
+  }
+ },
+ "flags": {
+  "typeodd": {
+   "flagged_as_found": 0.0207,
+   "caught_planted": {
+    "all": [
+     87233,
+     0.3263
+    ],
+    "bytes as text": [
+     575,
+     0.0661
+    ],
+    "date or time as text": [
+     7198,
+     0.338
+    ],
+    "exact decimal as inexact number": [
+     1113,
+     0.1438
+    ],
+    "exact decimal as text": [
+     1132,
+     0.0733
+    ],
+    "inexact number as text": [
+     2439,
+     0.0201
+    ],
+    "text as whole number": [
+     45005,
+     0.4947
+    ],
+    "whole number as text": [
+     27722,
+     0.1221
+    ],
+    "yes or no as text": [
+     2049,
+     0.0249
+    ]
+   }
+  },
+  "same name, else last word": {
+   "flagged_as_found": 0.0194,
+   "caught_planted": {
+    "all": [
+     87233,
+     0.2912
+    ],
+    "bytes as text": [
+     575,
+     0.0591
+    ],
+    "date or time as text": [
+     7198,
+     0.3051
+    ],
+    "exact decimal as inexact number": [
+     1113,
+     0.0764
+    ],
+    "exact decimal as text": [
+     1132,
+     0.0212
+    ],
+    "inexact number as text": [
+     2439,
+     0.0185
+    ],
+    "text as whole number": [
+     45005,
+     0.4645
+    ],
+    "whole number as text": [
+     27722,
+     0.075
+    ],
+    "yes or no as text": [
+     2049,
+     0.0166
+    ]
+   }
+  }
+ },
+ "money": {
+  "whole number": 409,
+  "inexact number": 309,
+  "exact decimal": 537,
+  "text": 182,
+  "date or time": 6,
+  "yes or no": 7
+ },
+ "review": {
+  "same name, else last word": [
+   50,
+   10
+  ],
+  "typeodd": [
+   50,
+   9
+  ],
+  "typeodd, level 'loses'": [
+   4,
+   4
+  ],
+  "typeodd, level 'unusual'": [
+   46,
+   5
+  ]
+ },
+ "found": {
+  "projects": 3008,
+  "columns": 230845,
+  "listed": 843,
+  "by": {
+   "money as an inexact number": {
+    "columns": 454,
+    "projects": 143
+   },
+   "dates as text": {
+    "columns": 205,
+    "projects": 93
+   },
+   "phone or post codes as numbers": {
+    "columns": 182,
+    "projects": 94
+   },
+   "numbers as text": {
+    "columns": 2,
+    "projects": 1
+   }
+  },
+  "projects_with_any": 299
+ }
+}
